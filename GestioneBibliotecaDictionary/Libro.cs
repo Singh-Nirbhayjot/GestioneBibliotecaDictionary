@@ -20,7 +20,7 @@ namespace GestioneBibliotecaDictionary
         public string ISBN
         {
             get { return isbn; }
-            set { if(string.IsNullOrEmpty(value)) isbn = value; }
+            set { if(!string.IsNullOrEmpty(value)) isbn = value; }
         }
         public string Titolo
         {
@@ -37,7 +37,7 @@ namespace GestioneBibliotecaDictionary
             get { return anno; }
             set { if(value > 0) anno = value; }
         }
-         public string ToString()
+         public override string ToString()
         {
             return $"{isbn} -> {titolo}({autore}, {anno})";
         }

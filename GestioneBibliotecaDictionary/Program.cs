@@ -35,6 +35,8 @@ string autoreNuovo = Console.ReadLine();
 Console.WriteLine("Anno:");
 int.TryParse(Console.ReadLine(), out int annoNuovo);
 Libro libNuovo = new Libro(isbnNuovo, titoloNuovo, autoreNuovo, annoNuovo);
+biblioteca.Add(libNuovo.ISBN, libNuovo);
+
 Console.WriteLine("---------");
 Console.WriteLine("Modifica titolo libro esistente:");
 Console.WriteLine("Inserisci ISBN:");
@@ -54,13 +56,14 @@ Console.WriteLine("-------");
 Console.WriteLine("Inserisci ISBN del libro da rimuovere");
 Console.WriteLine("ISBN:");
 string isbnRimossione = Console.ReadLine();
-foreach(Libro lib in biblioteca.Values)
+if (biblioteca.ContainsKey(isbnRimossione))
 {
-    if(lib.ISBN == isbnRimossione)
-    {
-        biblioteca.Remove(isbnRimossione);
-        Console.WriteLine("Libro rimosso");
-    }
+    biblioteca.Remove(isbnRimossione);
+    Console.WriteLine("Libro rimosso");
+}
+else
+{
+    Console.WriteLine("Libro non trovato");
 }
 Console.WriteLine("------");
 Console.WriteLine("CATALOGO LIBRI:");
